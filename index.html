@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RGUKT Canteen | Campus Ordering System</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">🍽 RGUKT Canteen</div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#variables">Variables</a>
+        <a href="#functions">Functions</a>
+        <a href="#events">Events</a>
+        <a href="#triggers">Event Triggers</a>
+        <a href="#popups">Popup Boxes</a>
+        <a href="#menu">Food Menu</a>
+    </nav>
+</header>
+
+<!-- HOME -->
+<section id="home" class="hero">
+    <div class="hero-content">
+        <p class="tag">RGUKT CAMPUS FOOD SERVICE</p>
+        <h1>Campus Canteen<br>Ordering System</h1>
+        <p>
+            Welcome to RGUKT Canteen. Explore JavaScript concepts
+            through an interactive food ordering application.
+        </p>
+        <a href="#menu" class="btn">Explore Food Menu</a>
+    </div>
+</section>
+
+<section class="container">
+    <h2>System Overview</h2>
+    <div class="grid">
+        <div class="info-card">
+            <span>🍔</span>
+            <h3>Food Menu</h3>
+            <p>Explore different food items available in the canteen.</p>
+        </div>
+        <div class="info-card">
+            <span>🛒</span>
+            <h3>Shopping Cart</h3>
+            <p>Add, update and remove food items from your cart.</p>
+        </div>
+        <div class="info-card">
+            <span>💻</span>
+            <h3>JavaScript Lab</h3>
+            <p>Learn variables, functions, events and popup boxes.</p>
+        </div>
+    </div>
+</section>
+
+<!-- VARIABLES -->
+<section id="variables" class="container section">
+    <h2>1. JavaScript Variables & Scope</h2>
+    <p>JavaScript variables store information using var, let and const.</p>
+
+    <div class="code-box">
+        <pre>
+const canteenName = "RGUKT Canteen";
+const gstRate = 0.05;
+
+let cartCount = 0;
+let itemPrice = 80;
+
+var legacyMessage = "Function scoped variable";
+        </pre>
+    </div>
+
+    <p><b>Scope Types:</b></p>
+    <ul>
+        <li>Global Scope – Accessible throughout the script.</li>
+        <li>Function Scope – Accessible inside a function.</li>
+        <li>Block Scope – Accessible inside a block.</li>
+        <li>Lexical Scope – Inner functions access outer variables.</li>
+    </ul>
+
+    <button id="scopeBtn" class="btn">Explore Variable Scope</button>
+    <div id="scopeOutput" class="output">Output will appear here.</div>
+</section>
+
+<!-- FUNCTIONS -->
+<section id="functions" class="container section">
+    <h2>2. JavaScript Functions</h2>
+    <p>Functions are reusable blocks of code that perform specific tasks.</p>
+
+    <div class="code-box">
+        <pre>
+function calculateTotal(price, quantity) {
+    return price * quantity;
+}
+
+const calculateGST = function(amount) {
+    return amount * 0.05;
+};
+
+const calculateDiscount = amount => amount * 0.10;
+        </pre>
+    </div>
+
+    <div class="button-group">
+        <button id="declarationBtn" class="btn">Execute Function Declaration</button>
+        <button id="expressionBtn" class="btn">Function Expression</button>
+        <button id="arrowBtn" class="btn">Arrow Function</button>
+        <button id="anonymousBtn" class="btn">Anonymous Function</button>
+        <button id="iifeBtn" class="btn">IIFE</button>
+    </div>
+
+    <div id="functionOutput" class="output">Function output will appear here.</div>
+</section>
+
+<!-- EVENTS -->
+<section id="events" class="container section">
+    <h2>3. JavaScript Events</h2>
+    <p>Events occur when users interact with web page elements.</p>
+
+    <div class="grid">
+        <div class="info-card event-card" id="eventCard">
+            <h3>Mouse Events</h3>
+            <p>Click, double-click, mouseover and mouseout.</p>
+            <p id="mouseInfo">Interact with this card.</p>
+            <button id="mouseTestBtn" class="btn">Test Mouse Events</button>
+        </div>
+
+        <div class="info-card">
+            <h3>Keyboard Events</h3>
+            <input type="text" id="keyboardInput" placeholder="Type something here">
+            <p id="keyboardInfo">Pressed key: None</p>
+            <button id="keyboardBtn" class="btn">Keyboard Events</button>
+        </div>
+
+        <div class="info-card">
+            <h3>Form Events</h3>
+            <form id="demoForm">
+                <input type="text" id="demoName" placeholder="Customer name" required>
+                <input type="number" id="demoQuantity" placeholder="Quantity" min="1" value="1" required>
+                <button class="btn" type="submit">Submit Demo Order</button>
+            </form>
+            <p id="formInfo">Form output will appear here.</p>
+            <button id="formTestBtn" class="btn">Form Events</button>
+        </div>
+    </div>
+
+    <div class="info-card">
+        <h3>Mouse Movement Demo</h3>
+        <div id="mouseArea" class="mouse-area">
+            Move your mouse inside this box.
+        </div>
+    </div>
+
+    <div class="info-card">
+        <h3>Live Food Search Event</h3>
+        <input type="text" id="eventSearch" placeholder="Search food items...">
+        <p id="searchEventInfo">Search results will appear here.</p>
+    </div>
+
+    <div id="eventOutput" class="output">Event output will appear here.</div>
+    <p id="viewportInfo"></p>
+</section>
+
+<!-- EVENT TRIGGERS -->
+<section id="triggers" class="container section">
+    <h2>4. JavaScript Event Triggers & Handling</h2>
+    <p>JavaScript supports different ways to handle and trigger events.</p>
+
+    <div class="code-box">
+        <pre>
+element.onclick = function() {
+    console.log("DOM event property");
+};
+
+element.addEventListener("click", handler);
+element.removeEventListener("click", handler);
+
+element.dispatchEvent(new Event("itemAdded"));
+        </pre>
+    </div>
+
+    <div class="button-group">
+        <button class="btn" onclick="inlineDemo()">Trigger Event</button>
+        <button id="autoAddBtn" class="btn">Auto Add to Cart</button>
+        <button id="removeListenerBtn" class="btn">Remove Event Listener</button>
+        <button id="customEventBtn" class="btn">Generate Custom Event</button>
+    </div>
+
+    <button id="propertyBtn" class="btn">DOM Property Demo</button>
+    <button id="listenerBtn" class="btn">addEventListener Demo</button>
+
+    <div id="triggerOutput" class="output">Trigger output will appear here.</div>
+    <div id="cartEvent" class="output">Cart event notifications will appear here.</div>
+</section>
+
+<!-- POPUPS -->
+<section id="popups" class="container section">
+    <h2>5. JavaScript Popup Boxes</h2>
+    <p>JavaScript provides alert(), confirm() and prompt() popup methods.</p>
+
+    <div class="button-group">
+        <button id="alertBtn" class="btn">Alert Box</button>
+        <button id="confirmBtn" class="btn">Confirm Order</button>
+        <button id="promptBtn" class="btn">Enter Customer Name</button>
+    </div>
+
+    <div id="popupOutput" class="output">
+        Popup results will appear here.
+    </div>
+    <p id="customerDisplay"></p>
+</section>
+
+<!-- FOOD MENU -->
+<section id="menu" class="container section">
+    <h2>6. Food Menu & Shopping Cart</h2>
+    <p>Choose your favourite food and add it to your shopping cart.</p>
+
+    <div class="menu-tools">
+        <input type="text" id="foodSearch" placeholder="Search food...">
+
+        <select id="categoryFilter">
+            <option value="All">All Categories</option>
+            <option value="Rice">Rice</option>
+            <option value="Tiffin">Tiffin</option>
+            <option value="Snacks">Snacks</option>
+            <option value="Beverages">Beverages</option>
+        </select>
+    </div>
+
+    <div id="foodGrid" class="food-grid"></div>
+
+    <div class="cart-section">
+        <h2>🛒 Shopping Cart</h2>
+        <div id="cartBanner" class="cart-banner">
+            Your cart is empty.
+        </div>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Subtotal</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody id="cartBody"></tbody>
+            </table>
+        </div>
+
+        <div class="bill">
+            <h3>Bill Summary</h3>
+            <p>Subtotal: <span id="subtotal">₹0.00</span></p>
+            <p>GST (5%): <span id="gst">₹0.00</span></p>
+            <p>Discount (10%): <span id="discount">₹0.00</span></p>
+            <h3>Final Payable: <span id="finalAmount">₹0.00</span></h3>
+        </div>
+
+        <div class="button-group">
+            <button id="autoItemBtn" class="btn">Auto Add Item</button>
+            <button id="placeOrderBtn" class="btn success">Place Order</button>
+        </div>
+
+        <div id="customerOrderInfo" class="output">
+            Customer details will appear here.
+        </div>
+
+        <div id="orderSummary" class="output">
+            Order summary will appear here.
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2026 RGUKT Canteen | Web Technologies JavaScript Lab</p>
+</footer>
+
+<button id="backToTop" title="Back to top">↑</button>
+
+</body>
+</html>
