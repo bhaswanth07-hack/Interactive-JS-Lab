@@ -1,3 +1,4 @@
+
 "use strict";
 
 // =====================================
@@ -6,6 +7,7 @@
 
 const canteenName = "RGUKT Canteen";
 const gstRate = 0.05;
+const discountRate = 0.10;
 
 let cart = [];
 let cartCount = 0;
@@ -22,7 +24,7 @@ const foodItems = [
 ];
 
 // =====================================
-// OUTPUT HELPER
+// 2. OUTPUT HELPER
 // =====================================
 
 function writeOutput(elementId, message) {
@@ -36,7 +38,7 @@ function writeOutput(elementId, message) {
 }
 
 // =====================================
-// 2. IIFE - AUTOMATIC INITIALIZATION
+// 3. INITIALIZATION (IIFE)
 // =====================================
 
 (function initializeCanteen() {
@@ -45,13 +47,15 @@ function writeOutput(elementId, message) {
     renderFoodItems();
     updateCart();
 
-    document.getElementById("customerOrderInfo").textContent =
-        "Welcome to " + canteenName + "!";
+    const orderInfo = document.getElementById("customerOrderInfo");
 
+    if (orderInfo) {
+        orderInfo.textContent = "Welcome to " + canteenName + "!";
+    }
 })();
 
 // =====================================
-// 3. VARIABLES AND SCOPE
+// 4. VARIABLES AND SCOPE
 // =====================================
 
 function exploreScope() {
@@ -79,7 +83,7 @@ function exploreScope() {
         return innerFunction();
     }
 
-    let result =
+    const result =
         message + "\n" +
         "GST Rate: " + (gstRate * 100) + "%\n" +
         "Function: " + functionScopeDemo() + "\n" +
@@ -88,21 +92,12 @@ function exploreScope() {
         "Legacy var: " + legacyMessage;
 
     writeOutput("scopeOutput", result);
-
-    let foodItem = "Veg Fried Rice";
-    let itemPrice = 80;
-    let quantity = 2;
-
-    console.log("Food Item:", foodItem);
-    console.log("Price:", itemPrice);
-    console.log("Quantity:", quantity);
-    console.log("Cart Tracking:", cartCount);
 }
 
-document.getElementById("scopeBtn").addEventListener("click", exploreScope);
+document.getElementById("scopeBtn")?.addEventListener("click", exploreScope);
 
 // =====================================
-// 4. JAVASCRIPT FUNCTIONS
+// 5. JAVASCRIPT FUNCTIONS
 // =====================================
 
 // Function Declaration
@@ -116,10 +111,10 @@ const calculateGST = function(amount) {
 };
 
 // Arrow Function
-const calculateDiscount = amount => amount * 0.10;
+const calculateDiscount = amount => amount * discountRate;
 
-// Function with parameters
-function addToCart(item, quantity) {
+// Function to add items to cart
+function addToCart(item, quantity = 1) {
     const existingItem = cart.find(entry => entry.id === item.id);
 
     if (existingItem) {
@@ -150,91 +145,72 @@ function showMessage() {
 }
 
 // Function Declaration button
-document.getElementById("declarationBtn").addEventListener("click", function() {
+document.getElementById("declarationBtn")?.addEventListener("click", function() {
     const result = calculateTotal(80, 2);
 
-    writeOutput(
-        "functionOutput",
-        "Function Declaration\n80 × 2 = ₹" + result
-    );
+    writeOutput("functionOutput",
+        "Function Declaration\n80 × 2 = ₹" + result);
 });
 
 // Function Expression button
-document.getElementById("expressionBtn").addEventListener("click", function() {
+document.getElementById("expressionBtn")?.addEventListener("click", function() {
     const result = calculateGST(1000);
 
-    writeOutput(
-        "functionOutput",
-        "Function Expression\nGST of ₹1000 = ₹" + result
-    );
+    writeOutput("functionOutput",
+        "Function Expression\nGST of ₹1000 = ₹" + result);
 });
 
 // Arrow Function button
-document.getElementById("arrowBtn").addEventListener("click", function() {
+document.getElementById("arrowBtn")?.addEventListener("click", function() {
     const result = calculateDiscount(1000);
 
-    writeOutput(
-        "functionOutput",
-        "Arrow Function\n10% Discount on ₹1000 = ₹" + result
-    );
+    writeOutput("functionOutput",
+        "Arrow Function\n10% Discount on ₹1000 = ₹" + result);
 });
 
 // Anonymous Function callback
-document.getElementById("anonymousBtn").addEventListener("click", function() {
-    writeOutput(
-        "functionOutput",
-        "Anonymous Function\n" + welcome()
-    );
+document.getElementById("anonymousBtn")?.addEventListener("click", function() {
+    writeOutput("functionOutput", "Anonymous Function\n" + welcome());
     showMessage();
 });
 
-// Re-run IIFE demonstration
-document.getElementById("iifeBtn").addEventListener("click", function() {
+// IIFE demonstration
+document.getElementById("iifeBtn")?.addEventListener("click", function() {
     (function() {
-        writeOutput(
-            "functionOutput",
-            "IIFE executed successfully!\n" + welcome()
-        );
+        writeOutput("functionOutput",
+            "IIFE executed successfully!\n" + welcome());
     })();
 });
 
 // =====================================
-// 5. MOUSE EVENTS
+// 6. MOUSE EVENTS
 // =====================================
 
 const eventCard = document.getElementById("eventCard");
 const mouseInfo = document.getElementById("mouseInfo");
 const mouseArea = document.getElementById("mouseArea");
 
-eventCard.addEventListener("click", function() {
+eventCard?.addEventListener("click", function() {
     mouseInfo.textContent = "Click event detected!";
-    console.log("Mouse click event");
 });
 
-eventCard.addEventListener("dblclick", function() {
-    mouseInfo.textContent =
-        "Food Demo Card: Veg Fried Rice - ₹80";
-    console.log("Double click event");
+eventCard?.addEventListener("dblclick", function() {
+    mouseInfo.textContent = "Food Demo Card: Veg Fried Rice - ₹80";
 });
 
-eventCard.addEventListener("mouseover", function() {
+eventCard?.addEventListener("mouseover", function() {
     eventCard.classList.add("highlight");
-    console.log("Mouse entered card");
 });
 
-eventCard.addEventListener("mouseout", function() {
+eventCard?.addEventListener("mouseout", function() {
     eventCard.classList.remove("highlight");
-    console.log("Mouse left card");
 });
 
-document.getElementById("mouseTestBtn").addEventListener("click", function() {
-    writeOutput(
-        "eventOutput",
-        "Mouse Events: click, dblclick, mouseover and mouseout are active."
-    );
+document.getElementById("mouseTestBtn")?.addEventListener("click", function() {
+    writeOutput("eventOutput",
+        "Mouse Events: click, dblclick, mouseover and mouseout are active.");
 });
 
-// Mouse down and up
 document.querySelectorAll(".btn").forEach(function(button) {
     button.addEventListener("mousedown", function() {
         button.style.opacity = "0.65";
@@ -243,10 +219,13 @@ document.querySelectorAll(".btn").forEach(function(button) {
     button.addEventListener("mouseup", function() {
         button.style.opacity = "1";
     });
+
+    button.addEventListener("mouseleave", function() {
+        button.style.opacity = "1";
+    });
 });
 
-// Mouse movement
-mouseArea.addEventListener("mousemove", function(event) {
+mouseArea?.addEventListener("mousemove", function(event) {
     const rect = mouseArea.getBoundingClientRect();
 
     const x = Math.round(event.clientX - rect.left);
@@ -256,42 +235,39 @@ mouseArea.addEventListener("mousemove", function(event) {
 });
 
 // =====================================
-// 6. KEYBOARD EVENTS
+// 7. KEYBOARD EVENTS
 // =====================================
 
 const keyboardInput = document.getElementById("keyboardInput");
 
-keyboardInput.addEventListener("keydown", function(event) {
+keyboardInput?.addEventListener("keydown", function(event) {
     document.getElementById("keyboardInfo").textContent =
         "Key pressed: " + event.key;
-
-    console.log("Keydown:", event.key);
 });
 
-keyboardInput.addEventListener("keyup", function() {
+keyboardInput?.addEventListener("keyup", function() {
     document.getElementById("keyboardInfo").textContent =
         "Current text: " + keyboardInput.value;
-
-    console.log("Keyup:", keyboardInput.value);
 });
 
-document.getElementById("keyboardBtn").addEventListener("click", function() {
-    writeOutput("eventOutput", "Keyboard events are active. Type in the input box.");
+document.getElementById("keyboardBtn")?.addEventListener("click", function() {
+    writeOutput("eventOutput",
+        "Keyboard events are active. Type in the input box.");
 });
 
 // =====================================
-// 7. FORM EVENTS
+// 8. FORM EVENTS
 // =====================================
 
 const demoForm = document.getElementById("demoForm");
 const demoName = document.getElementById("demoName");
 const demoQuantity = document.getElementById("demoQuantity");
 
-demoName.addEventListener("focus", function() {
+demoName?.addEventListener("focus", function() {
     demoName.style.background = "#fff3cd";
 });
 
-demoName.addEventListener("blur", function() {
+demoName?.addEventListener("blur", function() {
     demoName.style.background = "white";
 
     if (!demoName.value.trim()) {
@@ -300,12 +276,12 @@ demoName.addEventListener("blur", function() {
     }
 });
 
-demoQuantity.addEventListener("input", function() {
+demoQuantity?.addEventListener("input", function() {
     document.getElementById("formInfo").textContent =
         "Quantity: " + demoQuantity.value;
 });
 
-demoForm.addEventListener("submit", function(event) {
+demoForm?.addEventListener("submit", function(event) {
     event.preventDefault();
 
     const name = demoName.value.trim();
@@ -320,16 +296,14 @@ demoForm.addEventListener("submit", function(event) {
     document.getElementById("formInfo").textContent =
         "Demo order submitted by " + name +
         " for " + quantity + " items.";
-
-    console.log("Demo form submitted:", name, quantity);
 });
 
-document.getElementById("formTestBtn").addEventListener("click", function() {
+document.getElementById("formTestBtn")?.addEventListener("click", function() {
     writeOutput("eventOutput", "Form events are active.");
 });
 
 // =====================================
-// 8. WINDOW AND DOCUMENT EVENTS
+// 9. WINDOW AND DOCUMENT EVENTS
 // =====================================
 
 document.addEventListener("DOMContentLoaded", function() {
@@ -341,23 +315,28 @@ window.addEventListener("load", function() {
 });
 
 function updateViewport() {
-    document.getElementById("viewportInfo").textContent =
-        "Window Size: " + window.innerWidth +
-        " × " + window.innerHeight;
+    const viewportInfo = document.getElementById("viewportInfo");
+
+    if (viewportInfo) {
+        viewportInfo.textContent =
+            "Window Size: " + window.innerWidth +
+            " × " + window.innerHeight;
+    }
 }
 
 window.addEventListener("resize", updateViewport);
-
 updateViewport();
 
 const backToTop = document.getElementById("backToTop");
 
 window.addEventListener("scroll", function() {
-    backToTop.style.display =
-        window.scrollY > 300 ? "block" : "none";
+    if (backToTop) {
+        backToTop.style.display =
+            window.scrollY > 300 ? "block" : "none";
+    }
 });
 
-backToTop.addEventListener("click", function() {
+backToTop?.addEventListener("click", function() {
     window.scrollTo({
         top: 0,
         behavior: "smooth"
@@ -365,91 +344,78 @@ backToTop.addEventListener("click", function() {
 });
 
 // =====================================
-// 9. EVENT TRIGGERING AND HANDLING
+// 10. EVENT TRIGGERING AND HANDLING
 // =====================================
 
 // Inline event function
 function inlineDemo() {
-    writeOutput(
-        "triggerOutput",
-        "Inline event handling executed!"
-    );
+    writeOutput("triggerOutput",
+        "Inline event handling executed!");
 }
 
 // DOM Event Property
-document.getElementById("propertyBtn").onclick = function() {
-    writeOutput(
-        "triggerOutput",
-        "DOM event property executed!"
-    );
-};
+const propertyBtn = document.getElementById("propertyBtn");
+
+if (propertyBtn) {
+    propertyBtn.onclick = function() {
+        writeOutput("triggerOutput",
+            "DOM event property executed!");
+    };
+}
 
 // addEventListener
 function namedListener() {
-    writeOutput(
-        "triggerOutput",
-        "Named addEventListener executed!"
-    );
+    writeOutput("triggerOutput",
+        "Named addEventListener executed!");
 }
 
 const listenerBtn = document.getElementById("listenerBtn");
 
-listenerBtn.addEventListener("click", namedListener);
+listenerBtn?.addEventListener("click", namedListener);
 
-document.getElementById("removeListenerBtn").addEventListener("click", function() {
-    listenerBtn.removeEventListener("click", namedListener);
+document.getElementById("removeListenerBtn")?.addEventListener("click", function() {
+    listenerBtn?.removeEventListener("click", namedListener);
 
-    writeOutput(
-        "triggerOutput",
-        "Named event listener removed. Clicking addEventListener Demo will no longer trigger it."
-    );
+    writeOutput("triggerOutput",
+        "Named event listener removed.");
 });
 
-// Auto Add using click()
+// Programmatic click
 const autoAddBtn = document.getElementById("autoAddBtn");
 
-autoAddBtn.addEventListener("click", function() {
-    const friedRiceButton = document.querySelector(
-        '[data-add-item="1"]'
-    );
+autoAddBtn?.addEventListener("click", function() {
+    const friedRiceButton = document.querySelector('[data-add-item="1"]');
 
     if (friedRiceButton) {
         friedRiceButton.click();
 
-        writeOutput(
-            "triggerOutput",
-            "Programmatic click() executed. Veg Fried Rice added."
-        );
+        writeOutput("triggerOutput",
+            "Programmatic click() executed. Veg Fried Rice added.");
     }
 });
 
-// Auto Add Item shortcut
-document.getElementById("autoItemBtn").addEventListener("click", function() {
-    autoAddBtn.click();
+document.getElementById("autoItemBtn")?.addEventListener("click", function() {
+    autoAddBtn?.click();
 });
 
-// dispatchEvent itemAdded
+// Custom cart event
 const cartEventElement = document.getElementById("cartEvent");
 
-cartEventElement.addEventListener("itemAdded", function() {
-    writeOutput(
-        "cartEvent",
-        "Custom itemAdded event received! Cart updated successfully."
-    );
+cartEventElement?.addEventListener("itemAdded", function() {
+    writeOutput("cartEvent",
+        "Custom itemAdded event received! Cart updated successfully.");
 });
 
 // Custom order event
 document.addEventListener("orderPlaced", function(event) {
     const details = event.detail;
 
-    console.log("Custom order event:", details);
-
-    document.getElementById("triggerOutput").textContent =
+    writeOutput("triggerOutput",
         "Custom Order Event\nOrder ID: " + details.orderId +
-        "\nStatus: " + details.status;
+        "\nStatus: " + details.status);
 });
 
-document.getElementById("customEventBtn").addEventListener("click", function() {
+document.getElementById("customEventBtn")?.addEventListener("click", function() {
     const event = new CustomEvent("orderPlaced", {
         detail: {
             orderId: "DEMO" + Date.now(),
@@ -461,25 +427,22 @@ document.getElementById("customEventBtn").addEventListener("click", function() {
 });
 
 // =====================================
-// 10. POPUP BOXES
+// 11. POPUP BOXES
 // =====================================
 
-document.getElementById("alertBtn").addEventListener("click", function() {
+document.getElementById("alertBtn")?.addEventListener("click", function() {
     alert("Welcome to RGUKT Canteen!");
-
     writeOutput("popupOutput", "Alert box displayed.");
 });
 
-document.getElementById("confirmBtn").addEventListener("click", function() {
+document.getElementById("confirmBtn")?.addEventListener("click", function() {
     const result = confirm("Do you want to place a demo order?");
 
-    writeOutput(
-        "popupOutput",
-        "Confirm result: " + result
-    );
+    writeOutput("popupOutput",
+        "Confirm result: " + result);
 });
 
-document.getElementById("promptBtn").addEventListener("click", function() {
+document.getElementById("promptBtn")?.addEventListener("click", function() {
     const name = prompt("Enter your customer name:");
 
     if (name === null) {
@@ -489,31 +452,33 @@ document.getElementById("promptBtn").addEventListener("click", function() {
     } else {
         customerName = name.trim();
 
-        document.getElementById("customerDisplay").textContent =
-            "Customer Name: " + customerName;
+        const customerDisplay = document.getElementById("customerDisplay");
 
-        writeOutput(
-            "popupOutput",
-            "Welcome, " + customerName + "!"
-        );
+        if (customerDisplay) {
+            customerDisplay.textContent =
+                "Customer Name: " + customerName;
+        }
+
+        writeOutput("popupOutput", "Welcome, " + customerName + "!");
     }
 });
 
 // =====================================
-// 11. FOOD MENU RENDERING
+// 12. FOOD MENU RENDERING
 // =====================================
 
 function renderFoodItems() {
     const foodGrid = document.getElementById("foodGrid");
 
-    const search = document.getElementById("foodSearch").value
-        .trim().toLowerCase();
+    if (!foodGrid) return;
 
-    const category = document.getElementById("categoryFilter").value;
+    const search = document.getElementById("foodSearch")?.value
+        .trim().toLowerCase() || "";
+
+    const category = document.getElementById("categoryFilter")?.value || "All";
 
     const filteredItems = foodItems.filter(function(item) {
         const matchesSearch = item.name.toLowerCase().includes(search);
-
         const matchesCategory =
             category === "All" || item.category === category;
 
@@ -559,19 +524,12 @@ function renderFoodItems() {
     });
 }
 
-document.getElementById("foodSearch").addEventListener("input", function() {
-    renderFoodItems();
-    console.log("Food search:", this.value);
-});
+document.getElementById("foodSearch")?.addEventListener("input", renderFoodItems);
 
-document.getElementById("categoryFilter").addEventListener("change", function() {
-    renderFoodItems();
-
-    console.log("Category changed:", this.value);
-});
+document.getElementById("categoryFilter")?.addEventListener("change", renderFoodItems);
 
 // Events section live search
-document.getElementById("eventSearch").addEventListener("input", function() {
+document.getElementById("eventSearch")?.addEventListener("input", function() {
     const value = this.value.toLowerCase();
 
     const results = foodItems.filter(item =>
@@ -585,7 +543,7 @@ document.getElementById("eventSearch").addEventListener("input", function() {
 });
 
 // =====================================
-// 12. SHOPPING CART
+// 13. SHOPPING CART
 // =====================================
 
 function changeQuantity(id, amount) {
@@ -607,7 +565,6 @@ function setQuantity(id, value) {
 
     if (!Number.isInteger(quantity) || quantity < 1) {
         alert("Quantity must be at least 1.");
-
         updateCart();
         return;
     }
@@ -626,11 +583,13 @@ function removeItem(id) {
 }
 
 // =====================================
-// 13. UPDATE CART AND BILL
+// 14. UPDATE CART AND BILL
 // =====================================
 
 function updateCart() {
     const cartBody = document.getElementById("cartBody");
+
+    if (!cartBody) return;
 
     cartBody.innerHTML = "";
 
@@ -638,10 +597,7 @@ function updateCart() {
     cartCount = 0;
 
     cart.forEach(function(item) {
-        const itemSubtotal = calculateTotal(
-            item.price,
-            item.quantity
-        );
+        const itemSubtotal = calculateTotal(item.price, item.quantity);
 
         subtotal += itemSubtotal;
         cartCount += item.quantity;
@@ -663,6 +619,7 @@ function updateCart() {
         minus.type = "button";
         minus.textContent = "−";
         minus.setAttribute("aria-label", "Decrease quantity");
+
         minus.addEventListener("click", function() {
             changeQuantity(item.id, -1);
         });
@@ -673,6 +630,7 @@ function updateCart() {
         input.value = item.quantity;
         input.className = "quantity-input";
         input.setAttribute("aria-label", "Quantity for " + item.name);
+
         input.addEventListener("change", function() {
             setQuantity(item.id, this.value);
         });
@@ -681,6 +639,7 @@ function updateCart() {
         plus.type = "button";
         plus.textContent = "+";
         plus.setAttribute("aria-label", "Increase quantity");
+
         plus.addEventListener("click", function() {
             changeQuantity(item.id, 1);
         });
@@ -697,6 +656,7 @@ function updateCart() {
         remove.type = "button";
         remove.className = "remove-btn";
         remove.textContent = "Remove";
+
         remove.addEventListener("click", function() {
             removeItem(item.id);
         });
@@ -735,5 +695,98 @@ function updateCart() {
             ? "🛒 " + cartCount + " item(s) in your cart."
             : "Your cart is empty.";
 
-    // Dispatch itemAdded event whenever cart updates
-    c
+    // Dispatch custom event
+    cartEventElement?.dispatchEvent(new Event("itemAdded"));
+}
+
+// =====================================
+// 15. CHECKOUT
+// =====================================
+
+document.getElementById("checkoutBtn")?.addEventListener("click", function() {
+    if (cart.length === 0) {
+        alert("Your cart is empty. Please add food items first.");
+        return;
+    }
+
+    if (!customerName) {
+        const name = prompt("Enter your customer name:");
+
+        if (name === null || !name.trim()) {
+            alert("Please enter a valid customer name.");
+            return;
+        }
+
+        customerName = name.trim();
+    }
+
+    const subtotal = cart.reduce(
+        (total, item) => total + item.price * item.quantity, 0
+    );
+
+    const gst = calculateGST(subtotal);
+    const discount = calculateDiscount(subtotal);
+    const finalAmount = subtotal + gst - discount;
+
+    const orderId = "RGUKT" + Date.now();
+
+    alert(
+        "Order placed successfully!\n\n" +
+        "Customer: " + customerName + "\n" +
+        "Order ID: " + orderId + "\n" +
+        "Total Amount: ₹" + finalAmount.toFixed(2)
+    );
+
+    document.getElementById("customerOrderInfo").textContent =
+        "Thank you, " + customerName + "! Your order is placed.";
+
+    document.dispatchEvent(new CustomEvent("orderPlaced", {
+        detail: {
+            orderId: orderId,
+            status: "Success"
+        }
+    }));
+
+    cart = [];
+    updateCart();
+});
+
+// =====================================
+// 16. CLEAR CART
+// =====================================
+
+document.getElementById("clearCartBtn")?.addEventListener("click", function() {
+    if (cart.length === 0) {
+        alert("Your cart is already empty.");
+        return;
+    }
+
+    if (confirm("Are you sure you want to clear your cart?")) {
+        cart = [];
+        updateCart();
+        alert("Cart cleared successfully!");
+    }
+});
+
+// =====================================
+// 17. MOBILE NAVIGATION
+// =====================================
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+menuToggle?.addEventListener("click", function() {
+    navLinks?.classList.toggle("active");
+});
+
+navLinks?.querySelectorAll("a").forEach(function(link) {
+    link.addEventListener("click", function() {
+        navLinks.classList.remove("active");
+    });
+});
+
+// =====================================
+// 18. FINAL INITIALIZATION
+// =====================================
+
+console.log("All RGUKT Canteen JavaScript features loaded successfully.");
